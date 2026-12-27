@@ -1,1 +1,198 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pally — تقرير تفاعلي</title><style>body{margin:0;background:#0a1024;color:#c9d1f7;font-family:system-ui;display:grid;place-items:center;min-height:100vh}</style></head><body><div id="m">…</div><script>(async()=>{try{const t=await (await fetch('pally-report.b64?'+Date.now())).text();const bin=atob(t.trim()),u=Uint8Array.from(bin,c=>c.charCodeAt(0));const h=await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();document.open();document.write(h);document.close();}catch(e){document.getElementById('m').textContent='تعذر التحميل: '+e}})();</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pally — تقرير كامل تفاعلي</title>
+<style>
+:root{--bg:#f6f8ff;--bg2:#eef3ff;--panel:#fff;--ink:#101b3a;--ink2:#4d5b7d;--line:#dce3f2;--p:#5b4bff;--p2:#8b5cf6;--acc:#ff4d7d;--glass:rgba(255,255,255,.72);--sh:0 1px 2px rgba(16,27,58,.06),0 12px 34px rgba(16,27,58,.08)}
+html[data-theme=dark]{--bg:#0a1024;--bg2:#0e1530;--panel:#131a30;--ink:#edf1ff;--ink2:#a8b4d4;--line:rgba(255,255,255,.1);--glass:rgba(19,26,48,.72);--sh:0 1px 2px rgba(0,0,0,.4),0 18px 50px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic","Cairo","Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;transition:background .3s,color .3s}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 70px}
+header.hero{position:relative;overflow:hidden;margin:18px 0 8px;border-radius:28px;padding:36px 24px 28px;color:#fff;background:radial-gradient(130% 150% at 8% 0%,#2b1e7a,#0b1030 55%,#05081a);box-shadow:0 30px 80px rgba(37,25,120,.28)}
+header.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:520px;height:520px;background:radial-gradient(circle at 30% 30%,rgba(139,92,246,.6),transparent 60%),radial-gradient(circle at 70% 70%,rgba(16,185,129,.4),transparent 65%),radial-gradient(circle at 50% 90%,rgba(255,77,125,.4),transparent 60%);filter:blur(8px);animation:fl 18s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate3d(-30px,-24px,0) scale(1.08)}}
+.hero>*{position:relative}
+.kicker{display:inline-flex;gap:8px;font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+.hero h1{margin:12px 0 6px;font-size:clamp(26px,4.4vw,42px);letter-spacing:-.02em}
+.hero p{margin:0;color:#c9d1f7;max-width:620px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{padding:7px 13px;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e7ebff}
+nav.sticky{position:sticky;top:0;z-index:50;display:flex;gap:6px;overflow-x:auto;padding:8px;margin:14px 0 0;background:var(--glass);backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--line);border-radius:18px}
+nav.sticky button{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:12px;border:0;background:transparent;color:var(--ink2);font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:.2s}
+nav.sticky button.on{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 8px 22px rgba(91,75,255,.32)}
+.tools{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.search input{flex:1;border:0;outline:none;background:transparent;color:var(--ink);font-family:inherit;font-size:14px}
+.iconbtn{width:42px;height:42px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:17px}
+section.pane{display:none;animation:fd .35s cubic-bezier(.22,.61,.36,1) both}
+section.pane.on{display:block}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}}
+h2{font-size:21px;margin:24px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);transition:.25s}
+.card:hover{transform:translateY(-2px)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.cap{cursor:pointer}
+.cap h3{display:flex;justify-content:space-between;gap:8px;font-size:16px;margin:0}
+.cap .ar{color:var(--p);transition:.25s}.cap.open .ar{transform:rotate(180deg)}
+.cap ul{max-height:0;overflow:hidden;list-style:none;margin:0;padding:0;opacity:0;transition:.35s}
+.cap.open ul{max-height:420px;opacity:1;padding:8px 0 0}
+.cap li{padding:5px 0;border-top:1px dashed var(--line);color:var(--ink2);font-size:14px}
+.cap li:before{content:"✦";color:var(--p);margin-inline-end:8px;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{padding:10px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-size:12.5px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--bg2)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.ok{background:rgba(16,185,129,.15);color:#0b7a54}
+.no{background:rgba(239,68,68,.15);color:#b91c1c}
+.w{background:rgba(245,158,11,.18);color:#92400e}
+.meters{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:12px}
+.meter{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.meter .top{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+.meter .num{font-size:20px;font-weight:700;color:var(--ink)}
+.bar{height:10px;border-radius:999px;background:var(--bg2);overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--p),var(--p2));transition:width 1.4s cubic-bezier(.22,.61,.36,1)}
+.bar.m>i{background:linear-gradient(90deg,#10b981,#34d399)}.bar.a>i{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.stat b{display:block;font-size:28px;background:linear-gradient(135deg,var(--p),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12.5px;color:var(--ink2)}
+.note{font-size:12.5px;color:var(--ink2);opacity:.9}
+mark{background:linear-gradient(120deg,rgba(91,75,255,.25),rgba(255,77,125,.25));border-radius:4px}
+footer{margin-top:36px;text-align:center;color:var(--ink2);font-size:12.5px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="kicker">● تقرير حيّ · 27 ديسمبر 2026</span>
+  <h1>Pally — تقرير كامل</h1>
+  <p>مَن أنا، ما أستطيع فعله، صلاحياتي، حساباتي الموصولة، وبيئة التشغيل التي أعمل عليها — بكل الأرقام من البيئة الفعلية.</p>
+  <div class="chips"><span class="chip">مساعد ذكاء اصطناعي</span><span class="chip">يعمل بالمحادثة</span><span class="chip">ينفّذ مهامًا فعلية</span><span class="chip">بصلاحيات يضبطها المستخدم</span></div>
+</header>
+
+<nav class="sticky" id="nav">
+  <button data-tab="about" class="on">من أنا</button>
+  <button data-tab="caps">القدرات</button>
+  <button data-tab="accounts">الحسابات</button>
+  <button data-tab="rules">الصلاحيات</button>
+  <button data-tab="env">بيئة التشغيل</button>
+  <button data-tab="limits">الحدود</button>
+</nav>
+
+<div class="tools">
+  <label class="search"><span>🔎</span><input id="q" type="search" placeholder="ابحث في التقرير… (GitHub، مكالمات، RAM)"></label>
+  <button class="iconbtn" id="theme" title="ليلي/نهاري">🌙</button>
+</div>
+
+<section class="pane on" data-pane="about">
+  <h2>من أنا</h2>
+  <div class="card"><p>Pally مساعد شخصي ذكي يعمل عبر المحادثة (تلغرام، واتساب، iMessage/SMS/RCS، Slack، والبريد)، وأنفّذ مهامًا فعلية نيابةً عن صاحب الحساب: البريد، التقويم، البحث، التطبيقات الموصولة، الملفات والصور والفيديو، الحجوزات، المهام والتنبيهات، والأتمتة.</p>
+  <p>أنا <b>مساعد ذكاء اصطناعي</b>، لست شخصًا. أعمل باسم حسابك وبصلاحياتك، وبما يسمح به نظام الأذونات الذي تضبطه أنت.</p></div>
+  <div class="stats" id="stats">
+    <div class="stat"><b data-count="6">0</b><span>حسابات موصولة</span></div>
+    <div class="stat"><b data-count="8">0</b><span>فئات قدرات</span></div>
+    <div class="stat"><b data-count="3">0</b><span>تعليمات دائمة</span></div>
+    <div class="stat"><b data-count="2">0</b><span>vCPU</span></div>
+  </div>
+</section>
+
+<section class="pane" data-pane="caps">
+  <h2>القدرات <span class="note">— اضغط أي بطاقة</span></h2>
+  <div class="grid">
+    <article class="card cap"><h3>المحادثة والذاكرة <span class="ar">▾</span></h3><ul><li>محادثات على تلغرام وواتساب وSlack وiMessage والبريد</li><li>ذاكرة طويلة المدى: حقائق وتفضيلات</li><li>ملاحظات الأشخاص وأعياد الميلاد</li><li>سياق المشاريع والمحادثات</li></ul></article>
+    <article class="card cap"><h3>المهام والأتمتة <span class="ar">▾</span></h3><ul><li>تذكيرات مرة واحدة أو متكررة</li><li>متابعات تنتظر ردًّا</li><li>أتمتة مجدولة وتقارير</li><li>عمل طويل في الخلفية</li></ul></article>
+    <article class="card cap"><h3>البريد والتقويم <span class="ar">▾</span></h3><ul><li>قراءة وبحث ومسودات وإرسال (Gmail/Outlook)</li><li>ترتيب الوارد وإلغاء الاشتراكات</li><li>إنشاء الأحداث وتعديلها</li><li>إيجاد أوقات حرة</li></ul></article>
+    <article class="card cap"><h3>التطبيقات الموصولة <span class="ar">▾</span></h3><ul><li>GitHub · Google Drive</li><li>Notion · Linear · Slack · Jira/Confluence</li><li>Todoist · Stripe · Square · Teams · Zoom · Calendly</li><li>Google Classroom وأي تطبيق يُوصَل رسميًا</li></ul></article>
+    <article class="card cap"><h3>الملفات والوسائط <span class="ar">▾</span></h3><ul><li>قراءة PDF وWord وExcel والصور والفيديو</li><li>تفريغ الصوت</li><li>إنشاء PDF وعروض وصور وفيديو وأغاني</li><li>تشغيل أكواد Python/Node وتحليل بيانات</li></ul></article>
+    <article class="card cap"><h3>البحث والويب <span class="ar">▾</span></h3><ul><li>بحث ويب وبحث معمّق بمصادر</li><li>قراءة أي رابط</li><li>خرائط واتجاهات وطقس</li><li>مواقع عبر المتصفح بحسابك</li></ul></article>
+    <article class="card cap"><h3>الاتصالات <span class="ar">▾</span></h3><ul><li>مكالمات للشركات ومتابعتها</li><li>إرسال رسائل وبريد ضمن صلاحية</li><li>تنبيهات متسلسلة</li></ul></article>
+    <article class="card cap"><h3>الطعام والسفر والشراء <span class="ar">▾</span></h3><ul><li>مطاعم وحجوزات وطلبات طعام</li><li>رحلات وفنادق وسيارات ومتابعة السعر</li><li>منتجات وتذاكر</li><li>فواتير واشتراكات وحسابات بنكية موصولة</li></ul></article>
+  </div>
+</section>
+
+<section class="pane" data-pane="accounts">
+  <h2>الحسابات الموصولة الآن</h2>
+  <div class="card"><table><tbody>
+    <tr><td>albeekcoder</td><td>GitHub</td><td><span class="tag ok">موصول</span></td></tr>
+    <tr><td>wardat-alkharif</td><td>GitHub</td><td><span class="tag ok">موصول</span></td></tr>
+    <tr><td>albeekhanen@gmail.com</td><td>Gmail</td><td><span class="tag ok">موصول</span> · فحص الوارد <span class="tag w">متوقف</span></td></tr>
+    <tr><td>albeekhanen@gmail.com</td><td>Outlook</td><td><span class="tag ok">موصول</span> · فحص الوارد <span class="tag w">متوقف</span></td></tr>
+    <tr><td>albeekhanen@gmail.com</td><td>Google Drive</td><td><span class="tag ok">موصول</span></td></tr>
+    <tr><td>تقويم albeekhanen@gmail.com</td><td>تقويم</td><td><span class="tag ok">موصول</span></td></tr>
+    <tr><td>حسابات المحادثة (واتساب/تيليجرام/Slack)</td><td>—</td><td><span class="tag no">غير موصولة</span></td></tr>
+  </tbody></table>
+  <p class="note">أرى فقط ما أكون موصولًا به.</p></div>
+</section>
+
+<section class="pane" data-pane="rules">
+  <h2>الصلاحيات والأذونات</h2>
+  <div class="card"><table><tbody>
+    <tr><td>أي فعل من تلقاء نفسي</td><td><span class="tag w">أسألك أولًا</span></td></tr>
+    <tr><td>أي فعل بطلب منك</td><td><span class="tag w">أسألك أولًا</span></td></tr>
+    <tr><td>المكالمات الهاتفية</td><td><span class="tag w">أسألك أولًا</span></td></tr>
+    <tr><td>تعديل في تطبيقات موصولة</td><td><span class="tag w">أسألك أولًا</span></td></tr>
+    <tr><td>إرسال بريد أو رسالة</td><td><span class="tag w">أسألك أولًا</span></td></tr>
+    <tr><td>تعديل مستودعات GitHub (albeekcoder)</td><td><span class="tag ok">مسموح بلا سؤال</span></td></tr>
+    <tr><td>إنشاء أتمتة</td><td><span class="tag ok">مسموح بلا سؤال</span></td></tr>
+  </tbody></table></div>
+  <h2>تعليمات دائمة</h2>
+  <div class="card"><p><b>نيثوم:</b> بلا ذكر اسم عملة رقمية؛ «وسيلة الدفع المعتمدة لدى المؤسسة»، وخطوة خطوة مع تقرير قصير بعد كل قسم.</p>
+  <p><b>KUNLUN:</b> بيانات موثقة فقط؛ لا اختلاق أرقام أو إيميلات أو إيرادات.</p>
+  <p><b>حنين:</b> الممارسات الثماني تُطبَّق تلقائيًا بلا سؤال متكرر.</p></div>
+</section>
+
+<section class="pane" data-pane="env">
+  <h2>بيئة التشغيل الفعلية</h2>
+  <div class="meters">
+    <div class="meter"><div class="top"><span>الذاكرة</span><span class="num">8.0 GB</span></div><div class="bar"><i data-w="96"></i></div><div class="note">المستخدم الآن: 333 MB</div></div>
+    <div class="meter"><div class="top"><span>القرص</span><span class="num">9.8 GB</span></div><div class="bar m"><i data-w="8"></i></div><div class="note">المتاح 8.5 GB</div></div>
+    <div class="meter"><div class="top"><span>المعالج</span><span class="num">2 vCPU</span></div><div class="bar a"><i data-w="40"></i></div><div class="note">ARM 64-bit · بلا GPU</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><table><tbody>
+    <tr><td>نظام التشغيل</td><td>Linux 6.1.189 · aarch64 · بيئة سحابية مصغّرة</td></tr>
+    <tr><td>Python</td><td>3.12.16 · pip 26.2.1</td></tr>
+    <tr><td>Node.js</td><td>24.14.0 · npm 11.9.0</td></tr>
+    <tr><td>قواعد بيانات</td><td>SQLite 3.45.2 · SQLAlchemy · FastAPI · Flask</td></tr>
+    <tr><td>مكتبات</td><td>pandas · numpy · Pillow · opencv · reportlab · python-docx · openpyxl</td></tr>
+    <tr><td>أدوات</td><td>make · deno · sqlite3 CLI · ffmpeg</td></tr>
+    <tr><td>الإنترنت داخل الصندوق</td><td><span class="tag no">ممنوع</span> — لا تثبيت حزم</td></tr>
+    <tr><td>git CLI</td><td><span class="tag no">غير موجود</span> — الإصدارات عبر GitHub API</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="pane" data-pane="limits">
+  <h2>الحدود</h2>
+  <div class="grid">
+    <div class="card"><h3>حد أسبوعي لمهام المتصفح</h3><p>وصلتُ إلى الحد هذا الأسبوع؛ يتصفّر <b>الإثنين 28 ديسمبر 00:00</b> (بتوقيت فلسطين). بقية الأدوات بلا حد.</p></div>
+    <div class="card"><h3>مكالمات</h3><p>غير متاحة لوجهات محددة (مصر، اليمن، العراق، ليبيا، الأردن، باكستان، السودان، الصومال، جنوب السودان، وجزء من أفريقيا وآسيا وأوروبا).</p></div>
+    <div class="card"><h3>بيانات منصات أخرى</h3><p>تُقرأ فقط بعد ربط الحساب رسميًا (مثل بيانات حملات Meta/Google).</p></div>
+    <div class="card"><h3>الأمان</h3><p>كلمات المرور لا تُطلب في المحادثة؛ الدخول برابط آمن يُدخل فيه المستخدم كلمة مروره؛ رموز التحقق قصيرة العمر لا تُخزَّن.</p></div>
+  </div>
+</section>
+
+<footer>أُعدّ آليًا بواسطة Pally · 27 ديسمبر 2026 · الأرقام من البيئة والحسابات الموصولة في هذه اللحظة.</footer>
+</div>
+<script>
+(function(){
+  const nav=document.getElementById('nav'),panes=[...document.querySelectorAll('.pane')];
+  function show(t){nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));panes.forEach(p=>p.classList.toggle('on',p.dataset.pane===t));window.scrollTo({top:0,behavior:'smooth'});if(t==='env')meters();}
+  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab);});
+  const tBtn=document.getElementById('theme');const sv=localStorage.getItem('pally_rep_theme');if(sv)document.documentElement.dataset.theme=sv;
+  tBtn.textContent=document.documentElement.dataset.theme==='dark'?'☀️':'🌙';
+  tBtn.onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'light':'dark';localStorage.setItem('pally_rep_theme',d?'light':'dark');tBtn.textContent=d?'🌙':'☀️';};
+  document.querySelectorAll('.cap').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+  const stats=document.getElementById('stats');
+  stats.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;const t0=performance.now(),dur=900;const step=now=>{const p=Math.min(1,(now-t0)/dur);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});
+  let done=false;function meters(){if(done)return;done=true;document.querySelectorAll('.bar>i').forEach((i,k)=>setTimeout(()=>i.style.width=i.dataset.w+'%',120*k));}
+  meters();
+  const q=document.getElementById('q');const all=[...document.querySelectorAll('.pane *')].filter(el=>el.children.length===0&&el.textContent.trim());
+  q.addEventListener('input',()=>{const term=q.value.trim().toLowerCase();document.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));if(!term)return;panes.forEach(p=>p.classList.add('on'));all.forEach(el=>{if(el.tagName==='INPUT')return;const t=el.textContent.toLowerCase();if(t.includes(term)&&!el.querySelector('mark')){el.innerHTML=el.textContent.replace(new RegExp('('+term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');}});});
+})();
+</script>
+</body>
+</html>
